@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K1—Aura</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="simulator-panel">
+            <!-- Kiosk Device -->
+            <div class="kiosk-device">
+                <!-- LED Glow Container -->
+                <div class="led-glow" id="ledGlow">
+                    <svg class="led-stroke" viewBox="0 0 420 900" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Idle Mode Gradient -->
+                            <linearGradient id="ledGradient" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" class="gradient-stop-1" stop-color="#ffffff" stop-opacity="0.08">
+                                    <animate attributeName="stop-opacity" values="0.08;0.15;0.08" dur="4s" repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="25%" class="gradient-stop-2" stop-color="#ffffff" stop-opacity="0.2">
+                                    <animate attributeName="stop-opacity" values="0.2;0.35;0.2" dur="4s" repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="50%" class="gradient-stop-3" stop-color="#ffffff" stop-opacity="0.9">
+                                    <animate attributeName="stop-opacity" values="0.9;1;0.9" dur="4s" repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="75%" class="gradient-stop-4" stop-color="#ffffff" stop-opacity="0.2">
+                                    <animate attributeName="stop-opacity" values="0.2;0.35;0.2" dur="4s" repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="100%" class="gradient-stop-5" stop-color="#ffffff" stop-opacity="0.08">
+                                    <animate attributeName="stop-opacity" values="0.08;0.15;0.08" dur="4s" repeatCount="indefinite" />
+                                </stop>
+                                <animateTransform
+                                    attributeName="gradientTransform"
+                                    type="rotate"
+                                    from="0 210 450"
+                                    to="360 210 450"
+                                    dur="12s"
+                                    repeatCount="indefinite" />
+                            </linearGradient>
+                            
+                            <!-- Proximity Mode Gradient -->
+                            <radialGradient id="proximityGradient" cx="50%" cy="0%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                                <stop offset="20%" stop-color="#ffffff" stop-opacity="0.8" />
+                                <stop offset="40%" stop-color="#ffffff" stop-opacity="0.5" />
+                                <stop offset="70%" stop-color="#ffffff" stop-opacity="0.25" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+                            </radialGradient>
+                            
+                            <!-- Tap to Pay Gradient (bottom glow only - linear from top to bottom) -->
+                            <linearGradient id="tapGradient" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                                <stop offset="70%" stop-color="#ffffff" stop-opacity="0" />
+                                <stop offset="82%" stop-color="#ffffff" stop-opacity="0.3" />
+                                <stop offset="88%" stop-color="#ffffff" stop-opacity="0.6" />
+                                <stop offset="92%" stop-color="#ffffff" stop-opacity="0.85" />
+                                <stop offset="96%" stop-color="#ffffff" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+                            </linearGradient>
+                            
+                            <!-- Voice Mode Gradient (aura effect) -->
+                            <radialGradient id="voiceGradient" cx="50%" cy="50%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05" />
+                                <stop offset="30%" stop-color="#ffffff" stop-opacity="0.12" />
+                                <stop offset="60%" stop-color="#ffffff" stop-opacity="0.2" />
+                                <stop offset="80%" stop-color="#ffffff" stop-opacity="0.3" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.4" />
+                            </radialGradient>
+                            
+                            <!-- Tap Card Mode Gradient (follows card position) -->
+                            <radialGradient id="tapCardGradient" cx="50%" cy="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                                <stop offset="15%" stop-color="#ffffff" stop-opacity="0.8" />
+                                <stop offset="30%" stop-color="#ffffff" stop-opacity="0.5" />
+                                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1" />
+                            </radialGradient>
+                            
+                            <!-- Tap Card Success Gradient (bottom lights up green, more coverage) -->
+                            <linearGradient id="tapCardSuccessGradient" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                                <stop offset="60%" stop-color="#ffffff" stop-opacity="0" />
+                                <stop offset="70%" stop-color="#55ae84" stop-opacity="0.3" />
+                                <stop offset="80%" stop-color="#55ae84" stop-opacity="0.6" />
+                                <stop offset="88%" stop-color="#55ae84" stop-opacity="0.85" />
+                                <stop offset="95%" stop-color="#55ae84" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#55ae84" stop-opacity="1" />
+                            </linearGradient>
+                            
+                            <!-- Party Mode Gradient (colorful celebration) -->
+                            <linearGradient id="partyGradient" gradientUnits="userSpaceOnUse">
+                                <!-- Vibrant color stops with animations -->
+                                <stop offset="0%" class="party-stop-1" stop-color="#ff00ff" stop-opacity="0.9">
+                                    <animate attributeName="stop-color" 
+                                             values="#ff00ff;#ff4d9e;#ff007f;#ff00ff" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="12%" class="party-stop-2" stop-color="#ff4d00" stop-opacity="1">
+                                    <animate attributeName="stop-color" 
+                                             values="#ff4d00;#ff9500;#ffaa00;#ff4d00" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="25%" class="party-stop-3" stop-color="#ffff00" stop-opacity="1">
+                                    <animate attributeName="stop-color" 
+                                             values="#ffff00;#ffee00;#fff700;#ffff00" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="37%" class="party-stop-4" stop-color="#00ff7f" stop-opacity="0.95">
+                                    <animate attributeName="stop-color" 
+                                             values="#00ff7f;#00ffaa;#00ff9f;#00ff7f" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="50%" class="party-stop-5" stop-color="#00ffff" stop-opacity="1">
+                                    <animate attributeName="stop-color" 
+                                             values="#00ffff;#00e0ff;#00ccff;#00ffff" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="62%" class="party-stop-6" stop-color="#007fff" stop-opacity="0.95">
+                                    <animate attributeName="stop-color" 
+                                             values="#007fff;#0099ff;#0088ff;#007fff" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="75%" class="party-stop-7" stop-color="#7700ff" stop-opacity="1">
+                                    <animate attributeName="stop-color" 
+                                             values="#7700ff;#9933ff;#8800ff;#7700ff" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="87%" class="party-stop-8" stop-color="#ff00aa" stop-opacity="0.95">
+                                    <animate attributeName="stop-color" 
+                                             values="#ff00aa;#ff33bb;#ff00cc;#ff00aa" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <stop offset="100%" class="party-stop-9" stop-color="#ff0055" stop-opacity="0.9">
+                                    <animate attributeName="stop-color" 
+                                             values="#ff0055;#ff3377;#ff0077;#ff0055" 
+                                             dur="15s" 
+                                             repeatCount="indefinite" />
+                                </stop>
+                                <!-- Continuous rotation -->
+                                <animateTransform
+                                    attributeName="gradientTransform"
+                                    type="rotate"
+                                    from="0 210 450"
+                                    to="360 210 450"
+                                    dur="15s"
+                                    repeatCount="indefinite" />
+                            </linearGradient>
+                        </defs>
+                        <rect class="led-path" 
+                              x="28" 
+                              y="28" 
+                              width="364" 
+                              height="844" 
+                              rx="172" 
+                              ry="172" 
+                              fill="none" 
+                              stroke="url(#ledGradient)" 
+                              stroke-width="3" />
+                    </svg>
+                </div>
+                
+                <!-- Device Body -->
+                <div class="device-body">
+                    <!-- Screen -->
+                    <div class="screen" id="screen">
+                        <div class="screen-content">
+                            <button class="interaction-btn" id="interactionBtn">
+                                <span class="btn-text">Click</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Slot Area -->
+                    <div class="card-slot-area">
+                        <div class="card-slot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="control-section">
+                <h3>Effect Modes</h3>
+                <button class="mode-btn" data-mode="idle">Idle</button>
+                <button class="mode-btn" data-mode="proximity">Proximity Detected</button>
+                <button class="mode-btn" data-mode="processing">Pulse</button>
+                <button class="mode-btn" data-mode="success">Success</button>
+                <button class="mode-btn" data-mode="error">Error</button>
+                <button class="mode-btn" data-mode="tap">Tap to Pay</button>
+                <button class="mode-btn" data-mode="tap-card">Tap with card</button>
+                <button class="mode-btn" data-mode="voice">Voice</button>
+                <button class="mode-btn" data-mode="party">Party</button>
+            </div>
+            
+            <div class="control-section">
+                <h3>LED Settings</h3>
+                
+                <label for="intensity">Intensity</label>
+                <input type="range" id="intensity" min="0" max="100" value="70">
+                <span id="intensityValue">70%</span>
+                
+                <label for="speed">Animation Speed</label>
+                <input type="range" id="speed" min="1" max="10" value="5">
+                <span id="speedValue">5</span>
+                
+                <label for="color">LED Color</label>
+                <input type="color" id="color" value="#ffffff">
+            </div>
+            
+            <div class="control-section">
+                <h3>Proximity Simulation</h3>
+                <label for="proximityAngle">User Position (Angle)</label>
+                <input type="range" id="proximityAngle" min="0" max="360" value="90">
+                <span id="angleValue">90°</span>
+                
+                <label for="proximityDistance">Distance</label>
+                <input type="range" id="proximityDistance" min="0" max="100" value="50">
+                <span id="distanceValue">50%</span>
+            </div>
+            
+            <div class="control-section">
+                <h3>Status</h3>
+                <div class="status-display">
+                    <p><strong>Current Mode:</strong> <span id="currentMode">Idle</span></p>
+                    <p><strong>LED State:</strong> <span id="ledState">Active</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+
